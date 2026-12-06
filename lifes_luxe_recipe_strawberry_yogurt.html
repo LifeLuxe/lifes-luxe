@@ -17,8 +17,9 @@ main{max-width:850px;margin:35px auto 70px;padding:0 20px}
 .hero{background:linear-gradient(135deg,#f9e2e6,#fff1e9);border-radius:26px;padding:35px;display:grid;grid-template-columns:1fr .9fr;gap:25px;align-items:center;overflow:hidden}
 .kicker{font-size:.72rem;letter-spacing:.2em;color:#ad7788}.hero h1{font:500 clamp(2rem,5vw,3.2rem)/1.2 Georgia,"Noto Serif TC",serif;color:#805c69;margin:10px 0}
 .subtitle{font:italic 1.05rem Georgia,serif;color:#b07889}.hero p{color:#806d73;font-size:.92rem}
-.visual{min-height:235px;border-radius:20px;background:radial-gradient(circle at 50% 35%,#fff 0 8%,#f6dce2 9% 55%,#efc4ce 56% 100%);display:grid;place-items:center;font-size:6rem;position:relative}
-.visual:after{content:"made with love ♡";position:absolute;bottom:14px;right:14px;background:#fffdf0;padding:5px 12px;border-radius:20px;font: .75rem Georgia,serif;color:#a36f80}
+.visual{min-height:235px;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 12px 28px rgba(125,83,96,.12)}
+.visual img{display:block;width:100%;height:100%;min-height:235px;object-fit:cover}
+.visual:after{content:"made with love ♡";position:absolute;bottom:14px;right:14px;background:#fffdf0eF;padding:5px 12px;border-radius:20px;font:.75rem Georgia,serif;color:#a36f80}
 .meta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.pill{border:1px solid var(--line);background:white;border-radius:30px;padding:7px 13px;font-size:.8rem;color:#876f76}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 30px}.btn{border:0;border-radius:30px;padding:11px 19px;background:var(--deep);color:white;font-size:.86rem;cursor:pointer}.btn.alt{background:white;color:#a36f80;border:1px solid var(--line)}
 h2{font:500 1.75rem Georgia,"Noto Serif TC",serif;color:#805c69;margin:35px 0 13px}
@@ -31,7 +32,7 @@ ul,ol{padding-left:22px;margin:0}li{padding:5px 0}
 .tip{background:#f7eee7;border-radius:16px;padding:17px 19px;color:#806d73;font-size:.9rem;margin:20px 0}
 .note{font-size:.8rem;color:#9b858b}
 footer{background:#f5e9e7;text-align:center;padding:30px 15px;color:#927b80;font-size:.8rem}
-@media(max-width:650px){.hero{grid-template-columns:1fr;padding:25px}.visual{min-height:175px;font-size:4.5rem}.recipe-grid{grid-template-columns:1fr}.nav{padding:13px 16px}main{margin-top:24px}}
+@media(max-width:650px){.hero{grid-template-columns:1fr;padding:25px}.visual,.visual img{min-height:220px}.recipe-grid{grid-template-columns:1fr}.nav{padding:13px 16px}main{margin-top:24px}}
 @media print{body{background:white;color:#222}.top,header,.actions,footer{display:none!important}main{max-width:100%;margin:0;padding:0}.hero{background:white;border:1px solid #ddd;break-inside:avoid}.visual{display:none}.panel,.tip{box-shadow:none;break-inside:avoid}.recipe-grid{grid-template-columns:1fr 1fr}h2{margin-top:20px}}
 </style>
 </head>
@@ -47,7 +48,7 @@ footer{background:#f5e9e7;text-align:center;padding:30px 15px;color:#927b80;font
   <div class="subtitle">Strawberry Yogurt Parfait</div>
   <p>把酸甜草莓、滑順優格和香脆燕麥片，一層一層放進杯子裡。簡單幾分鐘，就能完成一份清爽可愛的午後點心。</p>
  </div>
- <div class="visual" role="img" aria-label="草莓與優格的裝飾圖示">🍓</div>
+ <div class="visual"><img src="strawberry-luxe.png" alt="Life’s Luxe 原創粉嫩風草莓照片"></div>
 </section>
 <div class="meta"><span class="pill">⏱ 準備時間：約 10 分鐘</span><span class="pill">🍽 份量：1～2 人</span><span class="pill">♡ 難度：簡單</span><span class="pill">🔥 免烤箱</span></div>
 <div class="actions"><button class="btn" onclick="window.print()">列印／儲存 PDF</button><button class="btn alt" onclick="window.location.href='index.html'">回到 Life's Luxe</button></div>
