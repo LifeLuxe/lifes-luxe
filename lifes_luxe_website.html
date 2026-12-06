@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Life's Luxe — 在平凡生活裡，收藏一點美好。探索食譜、迷你遊戲、生活小工具、手作飾品、旅行與創作靈感。">
+<meta name="theme-color" content="#fff8f7">
+<title>Life's Luxe｜A Little Luxury in Everyday Life</title>
+<style>
+:root{
+  --ink:#59464d;--muted:#927d83;--pink:#e9aebe;--deep:#c87993;
+  --blush:#fff0f2;--cream:#fffaf5;--paper:#fffdfb;--line:#f1dfe2;
+  --sage:#dce8dc;--shadow:0 14px 40px rgba(125,83,96,.09);
+  --serif:Georgia,"Noto Serif TC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.top-note{background:#f8e8eb;text-align:center;padding:7px 14px;color:#8e6572;font-size:.78rem;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:20;background:rgba(255,250,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-wrap{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--serif);font-size:1.55rem;font-weight:bold;letter-spacing:.02em;color:#986777;white-space:nowrap}
+.logo small{display:block;font-family:inherit;font-size:.58rem;letter-spacing:.2em;font-weight:normal;color:#b58d98;text-align:center;margin-top:-5px}
+nav{display:flex;gap:19px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:#765f67}
+nav a:hover{color:var(--deep)}
+.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:50%;width:40px;height:40px;color:var(--ink)}
+.container{max-width:1120px;margin:auto;padding:0 22px}
+.hero{padding:55px 0 44px}
+.hero-card{min-height:420px;border-radius:30px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.08fr .92fr;background:linear-gradient(120deg,#fff0f2,#f9eee6 65%,#f4e8e7);box-shadow:var(--shadow)}
+.hero-copy{padding:60px 30px 55px 65px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;z-index:1}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#b27c8d}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:var(--serif);font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.08;font-weight:500;color:#805c69;margin:12px 0}
+.hero-copy p{max-width:440px;color:#876f76;margin:8px 0 24px}
+.hero-art{position:relative;min-height:320px;display:grid;place-items:center;overflow:hidden}
+.orb{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#f8dce2 9% 45%,#edc4cd 75%);box-shadow:inset -18px -20px 35px #d9aab5,0 25px 60px #d9aab555;position:relative}
+.orb:before,.orb:after{content:"✿";position:absolute;color:#fff8f4;font-size:4rem;opacity:.9}
+.orb:before{top:35px;left:48px;transform:rotate(-15deg)}
+.orb:after{bottom:35px;right:42px;font-size:3rem}
+.float-tag{position:absolute;background:#fffdfbdf;border:1px solid white;padding:11px 17px;border-radius:30px;font-family:var(--serif);color:#9a6d7b;box-shadow:var(--shadow)}
+.tag-one{top:18%;left:8%}.tag-two{bottom:18%;right:5%}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:30px;padding:12px 22px;background:var(--deep);color:white;font-size:.88rem;box-shadow:0 7px 18px #c8799333;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#b96882}
+.btn-soft{background:#fff;color:#a36f80;border:1px solid var(--line);box-shadow:none}
+.btn-soft:hover{background:#fff2f4}
+.section{padding:40px 0 52px}
+.section-head{text-align:center;margin-bottom:25px}
+.section-head .eyebrow{margin-bottom:5px}
+.section-head h2{font:500 clamp(1.8rem,4vw,2.5rem) var(--serif);margin:0;color:#805c69}
+.section-head p{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s;box-shadow:0 5px 20px #8e66700a}
+.category:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.category-art{height:150px;display:grid;place-items:center;font-size:3.4rem;position:relative;overflow:hidden}
+.category-art:after{content:"";position:absolute;width:160px;height:160px;border:1px solid #ffffff99;border-radius:50%}
+.art-pink{background:linear-gradient(135deg,#f9dce3,#fff0e9)}
+.art-cream{background:linear-gradient(135deg,#f4e9d9,#fff8ef)}
+.art-lilac{background:linear-gradient(135deg,#e9e3f2,#f9edf2)}
+.art-green{background:linear-gradient(135deg,#e0eadf,#f6f2e7)}
+.art-peach{background:linear-gradient(135deg,#f7dfd3,#fff1e8)}
+.art-blue{background:linear-gradient(135deg,#e1eaf0,#f7eff2)}
+.category-body{padding:17px 18px 19px}
+.category-body h3{font:500 1.25rem var(--serif);margin:0 0 3px;color:#805c69}
+.category-body p{font-size:.82rem;color:var(--muted);margin:0 0 12px}
+.small-link{font-size:.78rem;color:#b46f85;letter-spacing:.04em}
+.feature-panel{background:#fff1f2;border-radius:26px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.feature-panel h2{font:500 2rem var(--serif);color:#805c69;margin:5px 0 10px}
+.feature-panel p{color:#876f76;font-size:.9rem}
+.feature-visual{min-height:210px;border-radius:20px;background:linear-gradient(145deg,#f3d8df,#f8eadf);display:grid;place-items:center;font-size:5rem;position:relative}
+.feature-visual span{position:absolute;font-size:.85rem;background:#fffdfb;padding:8px 14px;border-radius:20px;box-shadow:var(--shadow);color:#9b7180}
+.feature-visual span:nth-child(2){top:20px;left:20px}.feature-visual span:nth-child(3){bottom:20px;right:20px}
+.play-card{background:white;border:1px solid var(--line);border-radius:24px;padding:25px;max-width:720px;margin:auto;text-align:center;box-shadow:var(--shadow)}
+.play-card h3{font:500 1.5rem var(--serif);color:#805c69;margin-bottom:5px}
+.play-card p{font-size:.88rem;color:var(--muted)}
+.answers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.answer{border:1px solid var(--line);border-radius:24px;background:#fff8f8;padding:10px 17px;color:#8b6874}
+.answer:hover{background:#f8e3e8}
+.result{min-height:32px;color:#a05e76;font-weight:600}
+.tool-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.note-box{background:#fffdfb;border:1px dashed #e8c7d0;border-radius:18px;padding:18px;color:#8b7079;font-size:.86rem}
+.newsletter{background:#f5e9e4;border-radius:26px;padding:34px;text-align:center}
+.newsletter h2{font:500 2rem var(--serif);color:#805c69;margin-bottom:7px}
+.newsletter p{color:#8b7479;font-size:.88rem}
+footer{margin-top:50px;background:#f5e9e7;padding:35px 20px;text-align:center;color:#927b80;font-size:.8rem}
+.footer-logo{font: bold 1.6rem var(--serif);color:#986777}
+footer p{margin:5px 0}
+.disclaimer{max-width:720px;margin:15px auto 0;font-size:.72rem;color:#a28d91}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#45343c77;z-index:50;display:grid;place-items:center;padding:18px}
+.modal-card{background:#fffaf7;border-radius:24px;padding:28px;max-width:460px;width:100%;box-shadow:var(--shadow);position:relative}
+.close{position:absolute;right:16px;top:12px;border:0;background:transparent;font-size:1.5rem;color:#987780}
+.modal-card h3{font:500 1.5rem var(--serif);color:#805c69}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:white;margin:7px 0 12px;color:var(--ink)}
+@media(max-width:760px){
+ .nav-wrap{padding:11px 17px}.menu-btn{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fffaf5;padding:16px 22px 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:13px}
+ nav.open{display:flex}
+ .hero{padding:25px 0 30px}.hero-card{grid-template-columns:1fr}.hero-copy{padding:38px 28px 15px}.hero-art{min-height:245px}.orb{width:205px;height:205px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:12px}.category-art{height:115px}.category-body{padding:13px}
+ .feature-panel{grid-template-columns:1fr;padding:23px}.feature-visual{min-height:170px}
+}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.category-art{height:100px;font-size:2.8rem}.category-body h3{font-size:1.05rem}.category-body p{font-size:.76rem}.container{padding:0 16px}.hero-copy{padding-left:22px;padding-right:22px}}
+</style>
+</head>
+<body>
+<div class="top-note">A LITTLE NOTE TO YOURSELF — YOU DESERVE BEAUTIFUL LITTLE THINGS ♡</div>
+<header>
+  <div class="nav-wrap">
+    <a class="logo" href="#home">Life's Luxe<small>EVERYDAY, A LITTLE LOVELY</small></a>
+    <button class="menu-btn" id="menuBtn" aria-label="開啟選單">☰</button>
+    <nav id="mainNav">
+      <a href="#about">關於品牌</a><a href="#categories">探索分類</a><a href="#play">療癒小遊戲</a>
+      <a href="#journal">最新靈感</a><a href="#shop">小小商店</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow">A LITTLE LUXURY IN EVERYDAY LIFE</div>
+          <h1>Life's<br>Luxe.</h1>
+          <p>在平凡生活裡，收藏一點美好。這裡有食譜、創作、旅行靈感，還有讓日常閃閃發亮的小小事物。</p>
+          <a class="btn" href="#categories">探索我的小世界　♡</a>
+        </div>
+        <div class="hero-art" aria-label="粉色療癒風格裝飾">
+          <div class="orb"></div><div class="float-tag tag-one">little joys ✿</div><div class="float-tag tag-two">made with love ♡</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">A NOTE FROM THE BRAND</div><h2>Welcome to Life's Luxe</h2><p>一個為日常生活收集靈感的創意角落。</p></div>
+      <div class="note-box" style="text-align:center;max-width:800px;margin:auto">
+        Life's Luxe 相信，生活的美好不一定昂貴。可能是一份親手做的甜點、一段喜歡的旋律、一趟小旅行，或是完成一件小小作品。<br>
+        希望你在這裡，找到屬於自己的療癒時光。
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">EXPLORE THE LITTLE THINGS</div><h2>探索我的小世界</h2><p>七個小角落，收藏不同的生活靈感。</p></div>
+      <div class="grid">
+        <a class="category" href="#journal"><div class="category-art art-peach">🍰</div><div class="category-body"><h3>Recipe 食譜</h3><p>簡單料理、甜點與日常餐桌。</p><span class="small-link">EXPLORE　→</span></div></a>
+        <a class="category" href="#play"><div class="category-art art-lilac">🎀</div><div class="category-body"><h3>Mini Games 小遊戲</h3><p>可愛測驗，給自己一點放鬆。</p><span class="small-link">PLAY　→</span></div></a>
+        <a class="category" href="#tools"><div class="category-art art-green">🧸</div><div class="category-body"><h3>Little Tools 小工具</h3><p>讓生活更簡單的小小幫手。</p><span class="small-link">DISCOVER　→</span></div></a>
+        <a class="category" href="#shop"><div class="category-art art-pink">💍</div><div class="category-body"><h3>Jewelry 飾品小店</h3><p>正在醞釀中的手作與飾品夢想。</p><span class="small-link">COMING SOON　→</span></div></a>
+        <a class="category" href="#journal"><div class="category-art art-blue">🧳</div><div class="category-body"><h3>Travel 旅行日記</h3><p>把喜歡的風景和路線收藏起來。</p><span class="small-link">EXPLORE　→</span></div></a>
+        <a class="category" href="#journal"><div class="category-art art-cream">🎨</div><div class="category-body"><h3>Art 手繪創作</h3><p>插畫、手帳與小小的創意練習。</p><span class="small-link">EXPLORE　→</span></div></a>
+        <a class="category" href="#music"><div class="category-art art-lilac">🎧</div><div class="category-body"><h3>Music 音樂角落</h3><p>分享可合法使用的音樂與聆聽靈感。</p><span class="small-link">LISTEN　→</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="play">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">A TINY HAPPY BREAK</div><h2>今日心情小測驗</h2><p>花 10 秒鐘，看看今天適合哪一種療癒時光。</p></div>
+      <div class="play-card">
+        <div style="font-size:2.4rem">🌷</div>
+        <h3>今天的你，想要哪一種小確幸？</h3>
+        <p>選一個最符合現在心情的選項吧。</p>
+        <div class="answers">
+          <button class="answer" data-result="今天適合慢下來，泡杯喜歡的飲料，給自己一段安靜的時間。☕">☕ 安靜放空</button>
+          <button class="answer" data-result="今天適合動手創作！畫張小圖、做點手作，讓靈感自由發揮。🎨">🎨 動手創作</button>
+          <button class="answer" data-result="今天適合出門走走，看看新的風景，收集一點生活靈感。🌿">🌿 出門探索</button>
+          <button class="answer" data-result="今天適合犒賞自己，吃點喜歡的甜點，記得你值得被好好照顧。🍰">🍰 甜點療癒</button>
+        </div>
+        <div class="result" id="quizResult" aria-live="polite">你的專屬小提醒會出現在這裡 ♡</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="container">
+      <div class="feature-panel">
+        <div><div class="eyebrow">A LITTLE HELPER</div><h2>今日小小待辦清單</h2><p>不用一次完成所有事。挑一件小事開始，就很棒了。</p>
+          <div class="tool-row" style="justify-content:flex-start"><input id="taskInput" type="text" placeholder="寫下一件今天想完成的小事…" aria-label="新增待辦事項" style="max-width:280px"><button class="btn" id="addTask">新增</button></div>
+          <ul id="taskList" style="padding-left:20px;color:#866e76;font-size:.9rem"></ul>
+        </div>
+        <div class="feature-visual">📝<span>one step at a time</span><span>you've got this ♡</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journal">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">THE LITTLE JOURNAL</div><h2>靈感日記</h2><p>未來會在這裡慢慢加入完整文章與作品。</p></div>
+      <div class="grid">
+        <a class="category" href="lifes_luxe_recipe_strawberry_yogurt.html"><div class="category-art art-peach">🍓</div><div class="category-body"><div class="eyebrow">RECIPE · NO-BAKE</div><h3>草莓優格杯</h3><p>免烤箱的清爽午後點心，查看完整食譜。</p><span class="small-link">閱讀食譜　→</span></div></a>
+        <article class="category"><div class="category-art art-blue">🗺️</div><div class="category-body"><div class="eyebrow">TRAVEL NOTE</div><h3>把週末變成小旅行</h3><p>從附近散步開始，練習收藏沿途的美好。</p><span class="small-link">文章準備中</span></div></article>
+        <article class="category"><div class="category-art art-lilac">🖍️</div><div class="category-body"><div class="eyebrow">CREATIVE DAY</div><h3>我的第一張手帳小卡</h3><p>不需要完美，先從喜歡的顏色和形狀開始。</p><span class="small-link">作品準備中</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="music">
+    <div class="container">
+      <div class="feature-panel">
+        <div><div class="eyebrow">SOUND OF THE DAY</div><h2>音樂與靈感</h2><p>這裡將分享可合法使用的音樂來源、創作者授權資訊，以及適合不同心情的聆聽主題。我們不會直接嵌入未經授權的商業歌曲。</p><a class="btn btn-soft" href="https://pixabay.com/music/" target="_blank" rel="noopener noreferrer">探索 Pixabay Music ↗</a></div>
+        <div class="feature-visual">🎧<span>soft moments</span><span>music for your mood</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">A DREAM IN THE MAKING</div><h2>Life's Luxe 小小商店</h2><p>讓喜歡的事物，慢慢成為一份作品。</p></div>
+      <div class="feature-panel">
+        <div><div class="eyebrow">JEWELRY & DIGITAL GOODS</div><h2>Coming Soon ♡</h2><p>飾品與數位小物正在準備中。未來可能會有手作飾品、桌布、手帳素材與可列印小卡。商品上架前，這裡不會收集或要求任何付款資料。</p><button class="btn" id="notifyBtn">登記新品提醒意願</button></div>
+        <div class="feature-visual">💎<span>little treasures</span><span>made with care</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><div class="newsletter"><div style="font-size:2rem">💌</div><h2>謝謝你來到這裡</h2><p>願你今天也能找到一件讓自己微笑的小事。</p><a class="btn btn-soft" href="#home">回到首頁 ↑</a></div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">Life's Luxe</div>
+  <p>A Little Luxury in Everyday Life.</p>
+  <p>在平凡生活裡，收藏一點美好。 ♡</p>
+  <div class="disclaimer">本網站目前為品牌展示與作品測試版本。商品尚未正式販售；文章、圖片及音樂內容上線前，請確認素材授權與資訊正確性。© <span id="year"></span> Life's Luxe.</div>
+</footer>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="close" id="closeModal" aria-label="關閉">×</button>
+    <h3 id="modalTitle">謝謝你喜歡 Life's Luxe ♡</h3>
+    <p id="modalText" style="color:#8b7479;font-size:.9rem">新品準備好時，歡迎再回來看看！目前網站沒有連接電子報或資料庫，因此不會儲存你的個人資料。</p>
+    <button class="btn" id="okModal">知道了</button>
+  </div>
+</div>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('mainNav');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+document.querySelectorAll('.answer').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.getElementById('quizResult').textContent=btn.dataset.result;
+  });
+});
+
+const taskInput=document.getElementById('taskInput');
+const taskList=document.getElementById('taskList');
+function addTask(){
+  const value=taskInput.value.trim();
+  if(!value)return;
+  const li=document.createElement('li');
+  const label=document.createElement('label');
+  const checkbox=document.createElement('input');
+  checkbox.type='checkbox';checkbox.style.marginRight='8px';
+  checkbox.addEventListener('change',()=>{li.style.textDecoration=checkbox.checked?'line-through':'none';li.style.opacity=checkbox.checked?'.55':'1';});
+  label.append(checkbox,document.createTextNode(value));
+  li.append(label);taskList.append(li);taskInput.value='';taskInput.focus();
+}
+document.getElementById('addTask').addEventListener('click',addTask);
+taskInput.addEventListener('keydown',e=>{if(e.key==='Enter')addTask();});
+
+const modal=document.getElementById('modal');
+function showModal(){modal.classList.remove('hidden');}
+function hideModal(){modal.classList.add('hidden');}
+document.getElementById('notifyBtn').addEventListener('click',showModal);
+document.getElementById('closeModal').addEventListener('click',hideModal);
+document.getElementById('okModal').addEventListener('click',hideModal);
+modal.addEventListener('click',e=>{if(e.target===modal)hideModal();});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
