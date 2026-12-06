@@ -103,6 +103,40 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-rad
  .feature-panel{grid-template-columns:1fr;padding:23px}.feature-visual{min-height:170px}
 }
 @media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.category-art{height:100px;font-size:2.8rem}.category-body h3{font-size:1.05rem}.category-body p{font-size:.76rem}.container{padding:0 16px}.hero-copy{padding-left:22px;padding-right:22px}}
+
+/* Life's Luxe visual refresh */
+:root{--ink:#514047;--muted:#927b82;--pink:#e8aabd;--deep:#bd718b;--blush:#fff0f3;--cream:#fffaf7;--paper:#fffefd;--line:#f0dce2;--shadow:0 18px 48px rgba(142,91,109,.12)}
+body{background:linear-gradient(180deg,#fffaf8 0%,#fffdfb 48%,#fff8f6 100%)}
+.top-note{background:linear-gradient(90deg,#f8e5e9,#fff1ec,#f8e5e9);color:#946979}
+header{box-shadow:0 5px 24px rgba(125,83,96,.045)}
+.logo{font-size:1.7rem;letter-spacing:.01em}
+.hero{padding-top:42px}
+.hero-card{border:1px solid #f4dfe4;background:linear-gradient(120deg,#fff0f3 0%,#fff7f0 58%,#f8e9ed 100%);box-shadow:0 22px 60px rgba(151,102,119,.12)}
+.hero-copy{padding-left:clamp(28px,5vw,68px)}
+.hero-copy h1{letter-spacing:-.035em;text-shadow:0 5px 24px #d9aab522}
+.hero-copy p{font-size:1rem;line-height:1.9}
+.hero-art{padding:25px}
+.hero-photo{width:min(100%,390px);aspect-ratio:1/1;object-fit:cover;border-radius:46% 46% 35% 35%;border:9px solid rgba(255,255,255,.82);box-shadow:0 20px 55px rgba(128,79,94,.2);transform:rotate(2deg);position:relative;z-index:1}
+.hero-art:before{content:'♡';position:absolute;z-index:2;right:12%;top:13%;font-size:2.2rem;color:#fff;background:#d995a9;border-radius:50%;width:55px;height:55px;display:grid;place-items:center;box-shadow:var(--shadow)}
+.float-tag{z-index:3}
+.section{padding-top:48px;padding-bottom:58px}
+.section-head{margin-bottom:30px}
+.section-head h2{letter-spacing:.015em}
+.category{border-color:#f0dfe3;box-shadow:0 9px 28px rgba(129,88,101,.055)}
+.category:hover{border-color:#e5bdc9}
+.category-art{height:160px}
+.category-photo{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.category:hover .category-photo{transform:scale(1.045)}
+.category-body{padding:19px 20px 21px}
+.feature-panel{border:1px solid #f2dfe3;background:linear-gradient(135deg,#fff0f3,#fff8f1);box-shadow:var(--shadow)}
+.play-card{border-color:#f0dfe3}
+.answer{transition:.2s}
+.answer:hover{transform:translateY(-2px);border-color:#e4b7c4}
+.newsletter{border:1px solid #efdcdf;background:linear-gradient(120deg,#f8e8e8,#fff3ec)}
+footer{border-top:1px solid #efdcdf;background:#f8eeeb}
+@media(max-width:760px){.hero{padding-top:24px}.hero-art{padding:15px 25px 35px}.hero-photo{width:min(78%,290px)}.category-art{height:125px}}
+@media(max-width:430px){.category-art{height:112px}.category-body{padding:13px}.hero-photo{width:82%}}
+
 </style>
 </head>
 <body>
@@ -129,7 +163,7 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-rad
           <a class="btn" href="#categories">探索我的小世界　♡</a>
         </div>
         <div class="hero-art" aria-label="粉色療癒風格裝飾">
-          <div class="orb"></div><div class="float-tag tag-one">little joys ✿</div><div class="float-tag tag-two">made with love ♡</div>
+          <img class="hero-photo" src="strawberry-luxe.png" alt="Life’s Luxe 粉嫩草莓主題原創照片"><div class="float-tag tag-one">little joys ✿</div><div class="float-tag tag-two">made with love ♡</div>
         </div>
       </div>
     </div>
@@ -194,7 +228,7 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-rad
     <div class="container">
       <div class="section-head"><div class="eyebrow">THE LITTLE JOURNAL</div><h2>靈感日記</h2><p>未來會在這裡慢慢加入完整文章與作品。</p></div>
       <div class="grid">
-        <a class="category" href="lifes_luxe_recipe_strawberry_yogurt.html"><div class="category-art art-peach">🍓</div><div class="category-body"><div class="eyebrow">RECIPE · NO-BAKE</div><h3>草莓優格杯</h3><p>免烤箱的清爽午後點心，查看完整食譜。</p><span class="small-link">閱讀食譜　→</span></div></a>
+        <a class="category" href="lifes_luxe_recipe_strawberry_yogurt.html"><div class="category-art"><img class="category-photo" src="strawberry-luxe.png" alt="草莓食譜封面照片"></div><div class="category-body"><div class="eyebrow">RECIPE · NO-BAKE</div><h3>草莓優格杯</h3><p>免烤箱的清爽午後點心，查看完整食譜。</p><span class="small-link">閱讀食譜　→</span></div></a>
         <article class="category"><div class="category-art art-blue">🗺️</div><div class="category-body"><div class="eyebrow">TRAVEL NOTE</div><h3>把週末變成小旅行</h3><p>從附近散步開始，練習收藏沿途的美好。</p><span class="small-link">文章準備中</span></div></article>
         <article class="category"><div class="category-art art-lilac">🖍️</div><div class="category-body"><div class="eyebrow">CREATIVE DAY</div><h3>我的第一張手帳小卡</h3><p>不需要完美，先從喜歡的顏色和形狀開始。</p><span class="small-link">作品準備中</span></div></article>
       </div>
@@ -229,7 +263,7 @@ input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-rad
   <div class="footer-logo">Life's Luxe</div>
   <p>A Little Luxury in Everyday Life.</p>
   <p>在平凡生活裡，收藏一點美好。 ♡</p>
-  <div class="disclaimer">本網站目前為品牌展示與作品測試版本。商品尚未正式販售；文章、圖片及音樂內容上線前，請確認素材授權與資訊正確性。© <span id="year"></span> Life's Luxe.</div>
+  <div class="disclaimer">Life’s Luxe 品牌生活靈感誌。商品資訊與合作內容將於正式上架時更新；圖片與內容以本站實際刊載為準。© <span id="year"></span> Life's Luxe.</div>
 </footer>
 
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
