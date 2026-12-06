@@ -137,6 +137,17 @@ footer{border-top:1px solid #efdcdf;background:#f8eeeb}
 @media(max-width:760px){.hero{padding-top:24px}.hero-art{padding:15px 25px 35px}.hero-photo{width:min(78%,290px)}.category-art{height:125px}}
 @media(max-width:430px){.category-art{height:112px}.category-body{padding:13px}.hero-photo{width:82%}}
 
+
+/* 本週人氣推薦 */
+.featured-section{padding-top:30px;padding-bottom:38px}
+.featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.featured-card{position:relative}
+.featured-ribbon{display:inline-block;font-size:.68rem;letter-spacing:.08em;color:#9a6678;background:#fbe9ee;border:1px solid #f0d5de;border-radius:99px;padding:5px 10px;margin-bottom:9px}
+.featured-card .category-art{height:175px}
+.featured-card .category-body h3{margin-top:2px}
+@media(max-width:760px){.featured-grid{grid-template-columns:1fr 1fr;gap:13px}}
+@media(max-width:430px){.featured-grid{grid-template-columns:1fr}.featured-card .category-art{height:150px}}
+
 </style>
 </head>
 <body>
@@ -220,6 +231,46 @@ footer{border-top:1px solid #efdcdf;background:#f8eeeb}
           <ul id="taskList" style="padding-left:20px;color:#866e76;font-size:.9rem"></ul>
         </div>
         <div class="feature-visual">📝<span>one step at a time</span><span>you've got this ♡</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section featured-section" id="weekly-picks">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">THIS WEEK'S LITTLE LOVES</div>
+        <h2>本週人氣推薦</h2>
+        <p>從甜點、日常選物到生活靈感，挑一點喜歡的美好帶回今天。</p>
+      </div>
+      <div class="featured-grid">
+        <a class="category featured-card" href="lifes_luxe_recipe_strawberry_yogurt.html">
+          <div class="category-art"><img class="category-photo" src="strawberry-luxe.png" alt="粉嫩草莓優格杯"></div>
+          <div class="category-body">
+            <span class="featured-ribbon">本週甜點推薦</span>
+            <h3>草莓優格杯</h3>
+            <p>免烤箱、約 10 分鐘完成，為午後加一點甜。</p>
+            <span class="small-link">查看食譜　→</span>
+          </div>
+        </a>
+        <a class="category featured-card" href="#shop">
+          <div class="category-art art-pink">💍</div>
+          <div class="category-body">
+            <span class="featured-ribbon">選物靈感</span>
+            <h3>韓系日常小飾品</h3>
+            <p>從簡約耳飾到細緻項鍊，收藏喜歡的搭配靈感。</p>
+            <span class="small-link">逛逛小小商店　→</span>
+          </div>
+        </a>
+        <a class="category featured-card" href="#tools">
+          <div class="category-art art-cream">🌷</div>
+          <div class="category-body">
+            <span class="featured-ribbon">日常療癒提案</span>
+            <h3>給自己的溫柔待辦</h3>
+            <p>不用急著完成所有事，先從一件小事開始。</p>
+            <span class="small-link">寫下今天的小目標　→</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
