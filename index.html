@@ -148,6 +148,18 @@ footer{border-top:1px solid #efdcdf;background:#f8eeeb}
 @media(max-width:760px){.featured-grid{grid-template-columns:1fr 1fr;gap:13px}}
 @media(max-width:430px){.featured-grid{grid-template-columns:1fr}.featured-card .category-art{height:150px}}
 
+
+/* 精選好物展示區 */
+.shop-intro{text-align:center;max-width:680px;margin:-8px auto 24px;color:#8b7479;font-size:.9rem}
+.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.shop-card .shop-art{height:185px;font-size:4rem}
+.shop-art span{position:relative;z-index:1;filter:drop-shadow(0 8px 12px #9b718022)}
+.shop-status{display:inline-block;color:#9a7180;background:#fff2f4;border:1px solid #f0dce2;border-radius:99px;padding:5px 11px;font-size:.72rem}
+.shop-disclosure{max-width:760px;margin:22px auto 15px;text-align:center;color:#9a858b;font-size:.75rem;line-height:1.8}
+.shop-notify{text-align:center}
+@media(max-width:760px){.shop-grid{grid-template-columns:1fr 1fr;gap:13px}.shop-card .shop-art{height:145px}}
+@media(max-width:430px){.shop-grid{grid-template-columns:1fr}.shop-card .shop-art{height:150px}}
+
 </style>
 </head>
 <body>
@@ -298,10 +310,41 @@ footer{border-top:1px solid #efdcdf;background:#f8eeeb}
   <section class="section" id="shop">
     <div class="container">
       <div class="section-head"><div class="eyebrow">A DREAM IN THE MAKING</div><h2>Life's Luxe 小小商店</h2><p>讓喜歡的事物，慢慢成為一份作品。</p></div>
-      <div class="feature-panel">
-        <div><div class="eyebrow">JEWELRY & DIGITAL GOODS</div><h2>Coming Soon ♡</h2><p>飾品與數位小物正在準備中。未來可能會有手作飾品、桌布、手帳素材與可列印小卡。商品上架前，這裡不會收集或要求任何付款資料。</p><button class="btn" id="notifyBtn">登記新品提醒意願</button></div>
-        <div class="feature-visual">💎<span>little treasures</span><span>made with care</span></div>
+
+      <div class="shop-intro">
+        <p>精選日常裡值得收藏的小美好。這裡先分享選物靈感，正式合作商品與購買連結確認後才會上架。</p>
       </div>
+      <div class="shop-grid">
+        <article class="category shop-card">
+          <div class="category-art art-pink shop-art"><span>💍</span></div>
+          <div class="category-body">
+            <span class="featured-ribbon">JEWELRY PICKS</span>
+            <h3>韓系質感飾品</h3>
+            <p>珍珠、細鍊與簡約耳飾，為日常穿搭增添精緻細節。</p>
+            <span class="shop-status">選物專題準備中</span>
+          </div>
+        </article>
+        <article class="category shop-card">
+          <div class="category-art art-cream shop-art"><span>🕯️</span></div>
+          <div class="category-body">
+            <span class="featured-ribbon">COZY HOME</span>
+            <h3>居家療癒小物</h3>
+            <p>香氛、收納與柔軟居家小物，讓空間更有自己的味道。</p>
+            <span class="shop-status">選物專題準備中</span>
+          </div>
+        </article>
+        <article class="category shop-card">
+          <div class="category-art art-peach shop-art"><span>🧴</span></div>
+          <div class="category-body">
+            <span class="featured-ribbon">BEAUTY NOTES</span>
+            <h3>日常美妝保養</h3>
+            <p>整理日常保養與美妝靈感，分享挑選時值得留意的小細節。</p>
+            <span class="shop-status">選物專題準備中</span>
+          </div>
+        </article>
+      </div>
+      <div class="shop-disclosure">目前為選物主題展示，尚未提供商品販售或購買連結。未來若有聯盟行銷或合作內容，會清楚標示合作關係與相關資訊。</div>
+      <div class="shop-notify"><button class="btn" id="notifyBtn">登記新品提醒意願</button></div>
     </div>
   </section>
 
